@@ -83,15 +83,22 @@ local function on_gui_text_changed(event)
 end
 script.on_event(defines.events.on_gui_text_changed, on_gui_text_changed)
 
----@param event EventData.on_player_created
+---@param event EventData.on_player_created|EventData.on_cutscene_cancelled|EventData.on_cutscene_finished
 function Datapadreader.OnNewPlayer(event)
     local player = game.get_player(event.player_index) --[[@as LuaPlayer]]
+    local dpadData = Datapadreader.GetGlobalDatapadModDataForSpecificPlayer(player)
 
-    if player.get_main_inventory() == nil then
+    -- Only retry after a cutscene if the new player had no inventory yet.
+    if event.name ~= defines.events.on_player_created and not dpadData.StarterDatapadPending then
         return
     end
 
-    if player.get_main_inventory().get_contents()[Datapadreader.name] == nil then
+    dpadData.StarterDatapadPending = player.get_main_inventory() == nil
+    if dpadData.StarterDatapadPending then
+        return
+    end
+
+    if player.get_item_count({name=Datapadreader.item_datapad_empty}) == 0 and player.get_item_count({name=Datapadreader.item_datapad_wdata}) == 0 then
         player.insert({name=Datapadreader.item_datapad_empty, count=1}) -- Give every new player an awesome datapad!
     end
 end

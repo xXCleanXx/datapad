@@ -19,7 +19,7 @@ end
 ---@param player LuaPlayer
 ---@return boolean
 local function IsCursorEmpty(player)
-    return not player.cursor_stack.valid_for_read
+    return not player.cursor_stack or not player.cursor_stack.valid_for_read
 end
 
 ---@param player LuaPlayer
@@ -53,19 +53,18 @@ end
 function Datapadreader.OnCloseButtonClick(player)
     local slot = Datapadreader.GetSlot(player)
 
-    if player.cursor_stack.valid_for_read then
-        if not player.get_main_inventory().can_insert(player.cursor_stack) then
-            player.print({"datapad-reader.cannot-close-message"})
-            return
-        end
-
-        player.get_main_inventory().insert(player.cursor_stack)
-        player.cursor_stack.clear()
+    if not IsCursorEmpty(player) and not player.clear_cursor() then
+        player.print({"datapad-reader.cannot-close-message"})
+        return
     end
 
     if HasSlotDatapadEmpty(slot) or HasSlotDatapadWithData(slot) then
-        Datapadreader.GetGlobalDatapadModDataForSpecificPlayer(player).IsStackEventEnabled = false
-        Datapadreader.OnSlotClick(player)
+        local dpadData = Datapadreader.GetGlobalDatapadModDataForSpecificPlayer(player)
+        dpadData.IsStackEventEnabled = false
+        if not Datapadreader.OnSlotClick(player) then
+            dpadData.IsStackEventEnabled = true
+            return
+        end
     end
 
     Datapadreader.GuiClose(player)
@@ -85,73 +84,61 @@ function Datapadreader.OnClearButtonClick(player)
 end
 
 ---@param player LuaPlayer
+---@return boolean
 function Datapadreader.OnSlotClick(player)
+    local cursor = player.cursor_stack
+    if not cursor then return false end
+
     local slot = Datapadreader.GetSlot(player)
     local nameBox = Datapadreader.GetNameTextbox(player)
     local txtBox = Datapadreader.GetContentTextbox(player)
+    local dpadData = Datapadreader.GetGlobalDatapadModDataForSpecificPlayer(player)
 
     if IsCursorEmpty(player) then
-        if HasSlotDatapadEmpty(slot) then
-            slot.sprite = nil
-            local dpad = {name=Datapadreader.item_datapad_empty, count=1}
-            player.cursor_stack.set_stack(dpad)
-            nameBox.text = ""
-            txtBox.text = ""
-        end
+        if IsSpriteButtonEmpty(slot) then return false end
 
+        local dpad = {name=Datapadreader.item_datapad_empty, count=1, quality=dpadData.Quality}
         if HasSlotDatapadWithData(slot) then
-            slot.sprite = nil
-            local dpad = {name=Datapadreader.item_datapad_wdata, count=1}
-            local dpadData = Datapadreader.GetGlobalDatapadModDataForSpecificPlayer(player)
-
-            if dpadData.Content ~= nil and dpadData.Content ~= {} then
-                player.cursor_stack.set_stack(dpad)
-                player.cursor_stack.tags = {name=dpadData.Name, content=dpadData.Content}
-                player.cursor_stack.custom_description = dpadData.Name
-
-                dpadData.Name = nil --replace with clear method
-                dpadData.Content = nil --replace with clear method
-            else
-                player.cursor_stack.set_stack(dpad)
-            end
-
-            nameBox.text = ""
-            txtBox.text = ""
+            dpad.name = Datapadreader.item_datapad_wdata
+            dpad.tags = {name=dpadData.Name, content=dpadData.Content}
+            dpad.custom_description = dpadData.Name
         end
 
+        if not cursor.set_stack(dpad) then return false end
+
+        slot.sprite = nil
+        dpadData.Name = nil
+        dpadData.Content = nil
+        dpadData.Quality = nil
+        nameBox.text = ""
+        txtBox.text = ""
         Datapadreader.DisableAllControls(player)
-        return
+        return true
     end
 
     if not HasCursorValidItem(player) or not IsSpriteButtonEmpty(slot) then
-        return
+        return false
     end
 
-    if player.cursor_stack.name == Datapadreader.item_datapad_empty then
+    dpadData.Quality = cursor.quality.name
+    if cursor.name == Datapadreader.item_datapad_empty then
         slot.sprite = "datapad-icon-empty"
 
         nameBox.enabled = true
         txtBox.enabled = true
-
-        player.cursor_stack.clear()
-
-        return
-    end
-
-    if player.cursor_stack.name == Datapadreader.item_datapad_wdata then
-        local dpadData = Datapadreader.GetGlobalDatapadModDataForSpecificPlayer(player)
-
-        nameBox.text = player.cursor_stack.tags.name --[[@as string]]
-        txtBox.text = player.cursor_stack.tags.content --[[@as string]]
-        dpadData.Name = player.cursor_stack.tags.name --[[@as string]]
-        dpadData.Content = player.cursor_stack.tags.content --[[@as string]]
+    else
+        local tags = cursor.tags
+        dpadData.Name = tags.name or ""
+        dpadData.Content = tags.content or ""
+        nameBox.text = dpadData.Name
+        txtBox.text = dpadData.Content
 
         Datapadreader.EnableAllControls(player)
         slot.sprite = "datapad-icon"
-        player.cursor_stack.clear()
-
-        return
     end
+
+    cursor.clear()
+    return true
 end
 
 ---@param player LuaPlayer

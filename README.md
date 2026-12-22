@@ -1,35 +1,66 @@
-#### Factorio-Mod
 # Datapad
----
 
-<p align="center">
-  <img src="assets/icons/datapad-animation.gif" style="width:96px" alt="The Datapad"/>
-  <p align="center">
-    <img src="assets/icons/datapadicon_empty_256.png" alt="An empty Datapad"/>
-    <img src="assets/icons/datapadicon_256.png" alt="Datapad with data"/>
-    <img src="assets/icons/datapad-alt_256.png" alt="Datapad alternative"/>
-    </p>
-</p>
+<img src="assets/icons/datapad-animation.gif" width="96" alt="Datapad">
 
-Store your thoughts and plans within this portable device.
+![Factorio](https://img.shields.io/badge/Factorio-2.1-EF8E24?style=flat-square&logo=factorio&logoColor=white)
+![Lua](https://img.shields.io/badge/Lua-5.2-2C2D72?style=flat-square&logo=lua)
+![Space Age](https://img.shields.io/badge/Space_Age-Compatible-0A84FF?style=flat-square)
+![Multiplayer](https://img.shields.io/badge/Multiplayer-Supported-2EA44F?style=flat-square)
 
-This mod adds a new new item `datapad` to the game, it stores texts as notes.
-Not just another notepad, but a text storage item that can be shared with others!
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/spreed)
 
-### Features
+A small **Factorio** mod that lets you write notes on an item you can carry around and share with other players.
 
-- Factorio rich-text support
+Keep a shopping list for your next outpost, leave instructions in a chest next to that circuit nobody remembers how to fix or write a little poem.
 
-### Screenshots
+**The note goes wherever the Datapad goes.**
 
-![Empty Datapad](screenshots/1.png)
-![Datapad-Reader](screenshots/2.png)
-![Datapad](screenshots/3.png)
+<img src="assets/icons/datapadicon_empty_256.png" width="96" alt="Empty Datapad">
+<img src="assets/icons/datapadicon_256.png" width="96" alt="Datapad with a note">
+<img src="assets/icons/datapad-alt_256.png" width="96" alt="Alternative Datapad design">
 
-### Enjoying this?
-Just star the repo or make a donation.
+## Features
 
-Your help is valuable since this is a hobby project for all of us: we do development during out-of-office hours.
+- Stores a name and a message on each Datapad
+- Shows the name of your note in the item's tooltip
+- Supports [Factorio rich text](https://wiki.factorio.com/Rich_text) for colors, fonts and item icons
+- Lets you edit, clear and reuse Datapads without losing their quality
+- Opens the **Datapad Reader** on pickup and remembers its position for each player
+- Available in English, German and Polish
 
-### Contribution
-Pull requests are very welcome.
+## Usage
+
+You start with an empty Datapad. Research **Datapad** to craft more.
+
+Pick up a Datapad and click the slot next to **Write** in the **Datapad Reader**. If the Datapad already contains a note, its name and message appear in the text fields.
+
+|Action|What it does|
+|---|---|
+|Press `Ctrl + D`|Open or close the Datapad Reader|
+|Enter a name and a message, then click **Write**|Save the note on the Datapad|
+|Click **Clear**|Erase the note and reuse the Datapad|
+|Click the slot with an empty cursor|Take the Datapad back out of the Reader|
+
+If you prefer to use only the shortcut, disable **Auto open GUI on pickup** in your per-player mod settings.
+
+## Screenshots
+
+|Empty Datapad|Datapad Reader|Saved note|
+|---|---|---|
+|![Empty Datapad](screenshots/1.png)|![Datapad Reader](screenshots/2.png)|![Datapad tooltip showing the note's name](screenshots/3.png)|
+
+### Rich text example
+
+Enter `My first poem [item=raw-fish]` in **Name** and paste the following into **Content** to recreate the note above.
+
+```text
+Roses are [color=red]red[/color],
+violets are [color=blue]blue[/color],
+datapads [item=datapad-with-data] will save you!
+```
+
+## Contributing
+
+Issues and pull requests are welcome!
+
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/spreed)

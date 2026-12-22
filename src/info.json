@@ -1,13 +1,13 @@
 {
     "name": "datapad",
-    "version": "2.0.1",
+    "version": "2.2.0",
     "title": "DataPad",
     "author": "SpReeD, xXCleanXx",
     "dependencies": [
-        "base >= 2.0.0"
+        "base >= 2.1.0"
     ],
     "description": "The Datapad mod introduces a new layer of interactivity and utility to Factorio by adding two unique items: the Empty Datapad and the Datapad with Data. These items are designed to enhance in-game documentation and note-taking capabilities using the rich-text feature!",
-    "factorio_version": "2.0",
+    "factorio_version": "2.1",
     "package": {
         "ignore": ["**"],
         "extra": [

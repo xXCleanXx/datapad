@@ -1,6 +1,8 @@
 ---@class DatapadData
 ---@field Name string
 ---@field Content string
+---@field Quality string?
+---@field StarterDatapadPending boolean?
 ---@field Location GuiLocation
 ---@field IsStackEventEnabled boolean
 
